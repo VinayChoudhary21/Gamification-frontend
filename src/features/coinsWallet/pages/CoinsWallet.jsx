@@ -4,8 +4,7 @@ import HowToEarnCoins from '../components/HowToEarnCoins';
 import QuickActionsCard from '../components/QuickActionsCard';
 import FeaturedRewards from '../components/FeaturedRewards';
 import RecentTransactions from '../components/RecentTransactions';
-import SaveMoreBanner from '../components/SaveMoreBanner';
-import { FaCoins } from 'react-icons/fa';
+import { HiOutlineShoppingCart } from 'react-icons/hi';
 
 const CoinsWallet = () => (
     <div className="space-y-5 max-w-[1600px]">
@@ -13,15 +12,17 @@ const CoinsWallet = () => (
         {/* ── Page header ── */}
         <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
-                <h1 className="text-lg font-extrabold text-white">My Coins Wallet</h1>
-                <p className="text-sm text-gray-500 mt-0.5">Your coins, your rewards. Earn, save and redeem!</p>
+                <h1 className="text-xl font-extrabold text-[#1D1D42]">My Coins Wallet</h1>
+                <p className="text-sm text-gray-400 mt-1">Your coins, your rewards. Earn, save and redeem!</p>
             </div>
             <Button
                 variant="primary"
                 size="md"
-                leftIcon={<FaCoins className="w-3.5 h-3.5" />}
+                leftIcon={<HiOutlineShoppingCart className="w-4 h-4 text-white" style={{ color: '#fff' }} />}
+                className="rounded-xl px-6 font-bold text-white"
+                style={{ color: '#fff' }}
             >
-                Buy Coins
+                <span className="text-white" style={{ color: '#ffffff' }}>Buy Coins</span>
             </Button>
         </div>
 
@@ -37,9 +38,6 @@ const CoinsWallet = () => (
 
         {/* ── Row 3: Recent Transactions table ── */}
         <RecentTransactions />
-
-        {/* ── Row 4: Save More banner ── */}
-        <SaveMoreBanner />
 
     </div>
 );

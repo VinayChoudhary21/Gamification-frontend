@@ -97,15 +97,15 @@
   }
 
   /* ── Light Mode Text overrides for standard pages ── */
-  .text-white:not(aside *, .level-card-dark *, .gradient-primary *, button *, [class*="bg-primary"] *, [class*="bg-emerald"] *, [class*="bg-sky"] *, [class*="bg-pink"] *, [class*="bg-amber"] *, [class*="bg-orange"] *, [class*="bg-rose"] *, [class*="bg-purple"] *, [class*="bg-indigo"] *, [class*="bg-violet"] *, [class*="gradient-"] *, .StatChip *, svg *, svg) {
+  .text-white:not(aside, aside *, .level-card-dark, .level-card-dark *, .gradient-primary, .gradient-primary *, button, button *, [class*="bg-primary"], [class*="bg-primary"] *, [class*="bg-emerald"], [class*="bg-emerald"] *, [class*="bg-sky"], [class*="bg-sky"] *, [class*="bg-pink"], [class*="bg-pink"] *, [class*="bg-amber"], [class*="bg-amber"] *, [class*="bg-orange"], [class*="bg-orange"] *, [class*="bg-rose"], [class*="bg-rose"] *, [class*="bg-purple"], [class*="bg-purple"] *, [class*="bg-indigo"], [class*="bg-indigo"] *, [class*="bg-violet"], [class*="bg-violet"] *, [class*="gradient-"], [class*="gradient-"] *, .StatChip, .StatChip *, svg *, svg) {
     color: #1a1d2e !important;
   }
 
-  .text-gray-200:not(aside *, .level-card-dark *, .gradient-primary *, button *, [class*="bg-primary"] *, [class*="gradient-"] *) {
+  .text-gray-200:not(aside, aside *, .level-card-dark, .level-card-dark *, .gradient-primary, .gradient-primary *, button, button *, [class*="bg-primary"], [class*="bg-primary"] *, [class*="gradient-"], [class*="gradient-"] *) {
     color: #3d4357 !important;
   }
 
-  .text-gray-300:not(aside *, .level-card-dark *, .gradient-primary *, button *, [class*="bg-primary"] *, [class*="gradient-"] *) {
+  .text-gray-300:not(aside, aside *, .level-card-dark, .level-card-dark *, .gradient-primary, .gradient-primary *, button, button *, [class*="bg-primary"], [class*="bg-primary"] *, [class*="gradient-"], [class*="gradient-"] *) {
     color: #4a526a !important;
   }
 

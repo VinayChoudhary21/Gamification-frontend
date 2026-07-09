@@ -3,14 +3,13 @@ import { useState } from 'react';
 import XPPageHeader from '../components/XPPageHeader';
 
 // Overview tab
-import XPSummaryCards from '../components/XPSummaryCards';
+import { TotalXPCard, CurrentLevelCard as SummaryCurrentLevelCard, NextLevelCard } from '../components/XPSummaryCards';
 import WeeklyXPChart from '../components/WeeklyXPChart';
 import LevelProgressTrack from '../components/LevelProgressTrack';
 import XPEarningActivities from '../components/XPEarningActivities';
 import LevelBenefitsPanel from '../components/LevelBenefitsPanel';
 import XPBreakdown from '../components/XPBreakdown';
 import HowToEarnXP from '../components/HowToEarnXP';
-import MotivationBanner from '../components/MotivationBanner';
 
 // XP History tab
 import XPHistoryStats from '../components/XPHistoryStats';
@@ -48,14 +47,12 @@ const XPLevel = () => {
       ════════════════════════════════════════════════════════ */}
             {activeTab === 'Overview' && (
                 <div className="space-y-4">
-                    {/* Row 1: Summary Cards & Chart */}
-                    <div className="flex flex-col xl:flex-row gap-4 items-stretch">
-                        <div className="flex-1 min-w-0">
-                            <XPSummaryCards />
-                        </div>
-                        <div className="w-full xl:w-80 flex-shrink-0">
-                            <WeeklyXPChart />
-                        </div>
+                    {/* Row 1: Summary Cards & Chart in a 4-column Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+                        <TotalXPCard />
+                        <SummaryCurrentLevelCard />
+                        <NextLevelCard />
+                        <WeeklyXPChart />
                     </div>
 
                     {/* Row 2: 3-Column Layout */}
@@ -81,9 +78,6 @@ const XPLevel = () => {
 
                     {/* Row 3: How to Earn XP */}
                     <HowToEarnXP />
-
-                    {/* Row 4: Motivation Banner */}
-                    <MotivationBanner />
                 </div>
             )}
 

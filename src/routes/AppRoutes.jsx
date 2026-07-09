@@ -2,6 +2,8 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
 import Dashboard from '../features/dashboard/pages/Dashboard';
 import SkillProgressPage from '../features/dashboard/pages/SkillProgressPage';
+import DailyMissionsPage from '../features/missions/pages/DailyMissionsPage';
+import AllAchievementsPage from '../features/dashboard/pages/AllAchievementsPage';
 import XPLevel from '../features/xpLevel/pages/XPLevel';
 import CoinsWallet from '../features/coinsWallet/pages/CoinsWallet';
 import Badges from '../features/badges/pages/Badges';
@@ -38,6 +40,8 @@ const AppRoutes = () => {
                 <Route index element={<Navigate to="/dashboard" replace />} />
                 <Route path="dashboard" element={<Dashboard />} />
                 <Route path="skills" element={<SkillProgressPage />} />
+                <Route path="daily-missions" element={<DailyMissionsPage />} />
+                <Route path="achievements" element={<AllAchievementsPage />} />
 
                 {/* Main */}
                 <Route path="xp-level" element={<XPLevel />} />

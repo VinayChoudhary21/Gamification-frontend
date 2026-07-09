@@ -1,0 +1,178 @@
+// ── Missions & Quests Page Data ────────────────────────────
+
+export const MISSION_STATS = {
+    active: { value: 12, label: 'Active Missions', sublabel: 'Keep going! 💪', icon: '🎯', gradient: 'from-primary-500 to-purple-600' },
+    completed: { value: 28, label: 'Missions Completed', sublabel: 'Great job!', icon: '✅', gradient: 'from-emerald-500 to-teal-600' },
+    daily: { value: 3, label: 'Daily Quests Done', sublabel: 'Come back tomorrow!', icon: '⭐', gradient: 'from-amber-500 to-orange-600' },
+    rewards: { value: 4, label: 'Rewards Ready', sublabel: 'Claim Now', icon: '🎁', gradient: 'from-rose-500 to-pink-600', link: true },
+};
+
+export const STREAK_DATA = {
+    days: 21,
+    label: "You're on fire! 🔥",
+    weekDays: [
+        { label: 'M', active: true },
+        { label: 'T', active: true },
+        { label: 'W', active: true },
+        { label: 'T', active: true },
+        { label: 'F', active: true },
+        { label: 'S', active: false },
+        { label: 'S', active: false },
+    ],
+};
+
+export const DAILY_QUESTS = [
+    {
+        id: 1,
+        icon: '💻',
+        iconBg: 'from-primary-500 to-purple-600',
+        title: 'Solve 5 Coding Problems',
+        desc: 'Solve any 5 problems in Coding Arena',
+        xp: 150,
+        coins: 50,
+        done: 4,
+        total: 5,
+        status: 'in-progress',
+    },
+    {
+        id: 2,
+        icon: '📺',
+        iconBg: 'from-sky-500 to-blue-600',
+        title: 'Attend Live Class',
+        desc: 'Attend and stay for a live class session',
+        xp: 100,
+        coins: 30,
+        done: 1,
+        total: 1,
+        status: 'completed',
+    },
+    {
+        id: 3,
+        icon: '📝',
+        iconBg: 'from-amber-500 to-orange-600',
+        title: 'Submit an Assignment',
+        desc: 'Submit any assignment on time',
+        xp: 120,
+        coins: 40,
+        done: 1,
+        total: 1,
+        status: 'completed',
+    },
+    {
+        id: 4,
+        icon: '⚡',
+        iconBg: 'from-violet-500 to-purple-600',
+        title: 'Maintain Your Streak',
+        desc: 'Keep your streak alive for today',
+        xp: 80,
+        coins: 20,
+        done: 1,
+        total: 1,
+        status: 'completed',
+    },
+];
+
+export const QUEST_PROGRESS = {
+    percentage: 65,
+    completed: { count: 28, total: 60 },
+    inProgress: { count: 16, total: 60 },
+    notStarted: { count: 16, total: 60 },
+};
+
+export const ACTIVE_MISSIONS = [
+    {
+        id: 1,
+        level: 7,
+        gradient: 'from-primary-500 to-purple-600',
+        title: 'Learning Explorer',
+        desc: 'Complete learning activities and earn XP',
+        progress: 75,
+        rewardXP: 1000,
+        rewardCoins: 500,
+    },
+    {
+        id: 2,
+        level: 10,
+        gradient: 'from-emerald-500 to-teal-600',
+        title: 'Code Champion',
+        desc: 'Solve coding problems and become a champion',
+        progress: 40,
+        rewardXP: 1500,
+        rewardCoins: 750,
+    },
+    {
+        id: 3,
+        level: 15,
+        gradient: 'from-amber-500 to-orange-600',
+        title: 'Aptitude Master',
+        desc: 'Excel in aptitude tests and quizzes',
+        progress: 20,
+        rewardXP: 2000,
+        rewardCoins: 1000,
+    },
+    {
+        id: 4,
+        level: 20,
+        gradient: 'from-sky-500 to-blue-600',
+        title: 'All Rounder',
+        desc: 'Complete a variety of activities across arenas',
+        progress: 10,
+        rewardXP: 2500,
+        rewardCoins: 1250,
+    },
+];
+
+export const MISSION_TABS = ['All', 'In Progress', 'Completed'];
+
+export const UPCOMING_REWARDS = [
+    {
+        id: 1,
+        icon: '🎁',
+        iconBg: 'from-primary-500 to-purple-600',
+        title: 'Mission Reward',
+        desc: 'Complete 15 missions',
+        current: 12,
+        total: 15,
+        reward: '1,500 XP',
+        rewardColor: 'text-primary-400',
+        color: 'primary',
+    },
+    {
+        id: 2,
+        icon: '🪙',
+        iconBg: 'from-amber-500 to-orange-600',
+        title: 'Coin Bonus',
+        desc: 'Earn 10,000 coins',
+        current: 7840,
+        total: 10000,
+        reward: '2,000',
+        rewardIcon: '🪙',
+        rewardColor: 'text-amber-400',
+        color: 'gold',
+    },
+    {
+        id: 3,
+        icon: '💎',
+        iconBg: 'from-sky-500 to-blue-600',
+        title: 'Gem Bonus',
+        desc: 'Collect 2,000 gems',
+        current: 1250,
+        total: 2000,
+        reward: '500',
+        rewardIcon: '💎',
+        rewardColor: 'text-sky-400',
+        color: 'info',
+    },
+    {
+        id: 4,
+        icon: '🛡️',
+        iconBg: 'from-violet-500 to-purple-600',
+        title: 'Exclusive Badge',
+        desc: 'Complete all daily quests for 7 days',
+        current: 5,
+        total: 7,
+        reward: 'Special Badge',
+        rewardColor: 'text-violet-400',
+        color: 'primary',
+    },
+];

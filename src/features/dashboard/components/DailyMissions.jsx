@@ -71,7 +71,7 @@ const DailyMissions = () => {
             {/* Header */}
             <div className="flex items-center justify-between pb-1 mb-1">
                 <h2 className="text-[10px] font-extrabold text-[#1D1D42] tracking-wide">Daily Missions</h2>
-                <Link to="/missions" className="text-[9px] text-primary-500 hover:text-primary-600 font-bold">View All</Link>
+                <Link to="/daily-missions" className="text-[9px] text-primary-500 hover:text-primary-600 font-bold">View All</Link>
             </div>
 
             {/* Missions list — flex-1 pushes button to bottom */}

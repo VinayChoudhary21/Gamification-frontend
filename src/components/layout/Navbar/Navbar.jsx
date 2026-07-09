@@ -1,10 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
-import { FaChevronDown, FaGift } from 'react-icons/fa';
+import { useLocation } from 'react-router-dom';
+import { FaChevronDown, FaGift, FaTrophy, FaMedal, FaTasks, FaAward, FaCrown, FaBrain, FaCode, FaDatabase, FaLightbulb, FaBug, FaRobot, FaMicrophoneAlt, FaFileAlt, FaBriefcase, FaChartPie, FaCog, FaHome } from 'react-icons/fa';
 import { HiMenuAlt3 } from 'react-icons/hi';
 import SearchBar from '../../ui/SearchBar/SearchBar';
 import Avatar from '../../ui/Avatar/Avatar';
 import LevelBadgeSVG from './LevelBadgeSVG';
 import profileImg from '../../../assets/profile.jpg';
+
 
 const StreakIcon = ({ className }) => (
     <svg className={className} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -62,10 +64,39 @@ const StatChip = ({ icon: Icon, value, label }) => (
     </div>
 );
 
+const PAGE_TITLES = {
+    '/dashboard':       { title: 'Dashboard',           subtitle: 'Welcome back! Ready to learn?',                Icon: FaHome,          iconBg: '#E8F5E9' },
+    '/xp-level':        { title: 'XP & Level',          subtitle: 'Track your experience and growth.',            Icon: FaTrophy,        iconBg: '#FFF8E1' },
+    '/coins-wallet':    { title: 'Coins Wallet',        subtitle: 'Your coins, your rewards. Earn, save and redeem!', Icon: CoinIcon,   iconBg: '#FFF8E1' },
+    '/badges':          { title: 'Badges',              subtitle: 'Showcase your achievements.',                  Icon: FaMedal,         iconBg: '#FCE4EC' },
+    '/missions':        { title: 'Missions & Quests',   subtitle: 'Complete missions to earn rewards.',           Icon: FaTasks,         iconBg: '#FCE4EC' },
+    '/leaderboards':    { title: 'Leaderboards',        subtitle: 'See where you stand among peers.',             Icon: FaAward,         iconBg: '#FFF8E1' },
+    '/streaks':         { title: 'Streaks',             subtitle: 'Keep your learning streak alive!',             Icon: StreakIcon,      iconBg: '#FFF3E0' },
+    '/rewards':         { title: 'Rewards',             subtitle: 'Redeem your hard-earned points.',              Icon: FaGift,          iconBg: '#FFF3E0' },
+    '/hall-of-fame':    { title: 'Hall of Fame',        subtitle: 'Legends who topped the charts.',               Icon: FaCrown,         iconBg: '#FFF8E1' },
+    '/brain-gym':       { title: 'Brain Gym',           subtitle: 'Sharpen your mind with daily challenges.',     Icon: FaBrain,         iconBg: '#E8F5E9' },
+    '/coding-arena':    { title: 'Coding Arena',        subtitle: 'Write, test and conquer code challenges.',     Icon: FaCode,          iconBg: '#E0F7FA' },
+    '/sql-arena':       { title: 'SQL Arena',           subtitle: 'Master databases with real queries.',           Icon: FaDatabase,      iconBg: '#E8F5E9' },
+    '/aptitude-arena':  { title: 'Aptitude Arena',      subtitle: 'Boost your problem-solving skills.',           Icon: FaLightbulb,    iconBg: '#FFF8E1' },
+    '/debug-hero':      { title: 'Debug Hero',          subtitle: 'Find bugs. Fix them. Be the hero.',            Icon: FaBug,           iconBg: '#FCE4EC' },
+    '/ai-coach':        { title: 'AI Coach',            subtitle: 'Get personalised AI-powered guidance.',        Icon: FaRobot,         iconBg: '#EDE7F6' },
+    '/mock-interviews': { title: 'Mock Interviews',     subtitle: 'Practice and ace your next interview.',        Icon: FaMicrophoneAlt, iconBg: '#ECEFF1' },
+    '/resume-builder':  { title: 'Resume Builder',      subtitle: 'Create a resume that stands out.',             Icon: FaFileAlt,       iconBg: '#E3F2FD' },
+    '/placements':      { title: 'Placements',          subtitle: 'Your gateway to top opportunities.',           Icon: FaBriefcase,     iconBg: '#EDE7F6' },
+    '/reports':         { title: 'Reports & Analytics', subtitle: 'Deep-dive into your performance data.',        Icon: FaChartPie,      iconBg: '#ECEFF1' },
+    '/settings':        { title: 'Settings',            subtitle: 'Manage your account preferences.',             Icon: FaCog,           iconBg: '#ECEFF1' },
+    '/skills':          { title: 'Skills',              subtitle: 'Monitor and grow your skill set.',             Icon: GemIcon,         iconBg: '#E3F2FD' },
+};
+
 const Navbar = ({ onMenuToggle }) => {
     const [search, setSearch] = useState('');
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const dropdownRef = useRef(null);
+    const location = useLocation();
+
+    const pageInfo = PAGE_TITLES[location.pathname];
+    const isDashboard = location.pathname === '/dashboard';
+    const PageIcon = pageInfo?.Icon ?? null;
 
     useEffect(() => {
         const handleClickOutside = (event) => {
@@ -83,7 +114,7 @@ const Navbar = ({ onMenuToggle }) => {
             role="banner"
             style={{ minHeight: '64px' }}
         >
-            {/* Left: hamburger and greeting */}
+            {/* Left: hamburger and page title / greeting */}
             <div className="flex items-center gap-3 min-w-0">
                 <button
                     onClick={onMenuToggle}
@@ -92,9 +123,22 @@ const Navbar = ({ onMenuToggle }) => {
                 >
                     <HiMenuAlt3 className="w-5 h-5" />
                 </button>
-                <div className="hidden lg:block min-w-0 ml-1">
-                    <h1 className="text-sm font-extrabold text-[#1D1D42] leading-tight">Good Morning, Rahul! 👋</h1>
-                    <p className="text-[10px] text-slate-600 font-semibold mt-0.5 leading-none">Every XP you earn today brings you closer to your dreams.</p>
+                <div className="hidden lg:flex items-center gap-2.5 min-w-0 ml-1">
+                    {isDashboard ? (
+                        <div>
+                            <h1 className="text-sm font-extrabold text-[#1D1D42] leading-tight">Good Morning, Rahul! 👋</h1>
+                            <p className="text-[10px] text-slate-600 font-semibold mt-0.5 leading-none">Every XP you earn today brings you closer to your dreams.</p>
+                        </div>
+                    ) : (pageInfo && PageIcon) ? (
+                        <>
+                            {/* Page icon — SVG renders as its own circle, no wrapper needed */}
+                            <PageIcon className="w-[26px] h-[26px] flex-shrink-0" />
+                            {/* Page title */}
+                            <h1 className="text-[15px] font-extrabold text-[#1D1D42] leading-none tracking-tight">
+                                {pageInfo.title}
+                            </h1>
+                        </>
+                    ) : null}
                 </div>
             </div>
 

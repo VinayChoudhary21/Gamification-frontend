@@ -1,5 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
-import { FaChevronDown, FaGift } from 'react-icons/fa';
+import { useLocation, Link } from 'react-router-dom';
+import {
+    FaChevronDown, FaGift, FaTrophy, FaCoins, FaMedal, FaTasks, FaAward, FaFire,
+    FaCrown, FaBrain, FaCode, FaDatabase, FaLightbulb, FaBug, FaRobot,
+    FaMicrophoneAlt, FaFileAlt, FaBriefcase, FaChartPie, FaCog
+} from 'react-icons/fa';
 import { HiMenuAlt3 } from 'react-icons/hi';
 import SearchBar from '../../ui/SearchBar/SearchBar';
 import Avatar from '../../ui/Avatar/Avatar';
@@ -52,17 +57,140 @@ const CustomBellIcon = ({ className }) => (
     </svg>
 );
 
-const StatChip = ({ icon: Icon, value, label }) => (
-    <div className="hidden md:flex items-center gap-2 select-none">
-        <Icon className="w-[22px] h-[22px] flex-shrink-0" />
-        <div className="text-left leading-none">
-            <span className="text-xs font-black text-[#1D1D42] block">{value}</span>
-            <span className="text-[8px] text-gray-400 font-bold block mt-0.5">{label}</span>
+// Helper mapping paths to headers and icons for pages
+const getPageHeader = (path) => {
+    switch (path) {
+        case '/xp-level':
+            return {
+                title: 'XP & Level',
+                icon: <FaTrophy className="w-5 h-5 text-amber-400" />
+            };
+        case '/coins-wallet':
+            return {
+                title: 'Coins Wallet',
+                icon: <FaCoins className="w-5 h-5 text-amber-500" />
+            };
+        case '/badges':
+            return {
+                title: 'Badges Showcase',
+                icon: <FaMedal className="w-5 h-5 text-rose-500" />
+            };
+        case '/missions':
+            return {
+                title: 'Missions & Quests',
+                icon: <FaTasks className="w-5 h-5 text-pink-400" />
+            };
+        case '/leaderboards':
+            return {
+                title: 'Global Leaderboards',
+                icon: <FaAward className="w-5 h-5 text-amber-400" />
+            };
+        case '/streaks':
+            return {
+                title: 'Streak Details',
+                icon: <FaFire className="w-5 h-5 text-orange-500" />
+            };
+        case '/rewards':
+            return {
+                title: 'Rewards Shop',
+                icon: <FaGift className="w-5 h-5 text-orange-500" />
+            };
+        case '/hall-of-fame':
+            return {
+                title: 'Hall of Fame',
+                icon: <FaCrown className="w-5 h-5 text-amber-400" />
+            };
+        case '/brain-gym':
+            return {
+                title: 'Brain Gym',
+                icon: <FaBrain className="w-5 h-5 text-emerald-400" />
+            };
+        case '/coding-arena':
+            return {
+                title: 'Coding Arena',
+                icon: <FaCode className="w-5 h-5 text-cyan-400" />
+            };
+        case '/sql-arena':
+            return {
+                title: 'SQL Arena',
+                icon: <FaDatabase className="w-5 h-5 text-emerald-400" />
+            };
+        case '/aptitude-arena':
+            return {
+                title: 'Aptitude Arena',
+                icon: <FaLightbulb className="w-5 h-5 text-amber-400" />
+            };
+        case '/debug-hero':
+            return {
+                title: 'Debug Hero',
+                icon: <FaBug className="w-5 h-5 text-rose-500" />
+            };
+        case '/ai-coach':
+            return {
+                title: 'AI Coach',
+                icon: <FaRobot className="w-5 h-5 text-indigo-400" />
+            };
+        case '/mock-interviews':
+            return {
+                title: 'Mock Interviews',
+                icon: <FaMicrophoneAlt className="w-5 h-5 text-slate-400" />
+            };
+        case '/resume-builder':
+            return {
+                title: 'Resume Builder',
+                icon: <FaFileAlt className="w-5 h-5 text-sky-400" />
+            };
+        case '/placements':
+            return {
+                title: 'Placements Portal',
+                icon: <FaBriefcase className="w-5 h-5 text-violet-400" />
+            };
+        case '/reports':
+            return {
+                title: 'Performance Reports',
+                icon: <FaChartPie className="w-5 h-5 text-slate-400" />
+            };
+        case '/settings':
+            return {
+                title: 'Account Settings',
+                icon: <FaCog className="w-5 h-5 text-slate-400" />
+            };
+        case '/skills':
+            return {
+                title: 'Skill Progress',
+                icon: <FaBrain className="w-5 h-5 text-emerald-400" />
+            };
+        default:
+            return {
+                title: 'Smart Education',
+                icon: <FaTrophy className="w-5 h-5 text-amber-400" />
+            };
+    }
+};
+
+const StatChip = ({ icon: Icon, value, label, to }) => {
+    const chipContent = (
+        <div className="hidden md:flex items-center gap-2 select-none hover:opacity-80 transition-opacity">
+            <Icon className="w-[22px] h-[22px] flex-shrink-0" />
+            <div className="text-left leading-none">
+                <span className="text-xs font-black text-[#1D1D42] block">{value}</span>
+                <span className="text-[8px] text-gray-400 font-bold block mt-0.5">{label}</span>
+            </div>
         </div>
-    </div>
-);
+    );
+
+    return to ? (
+        <Link to={to} className="cursor-pointer">
+            {chipContent}
+        </Link>
+    ) : (
+        chipContent
+    );
+};
 
 const Navbar = ({ onMenuToggle }) => {
+    const location = useLocation();
+    const currentHeader = getPageHeader(location.pathname);
     const [search, setSearch] = useState('');
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const dropdownRef = useRef(null);
@@ -77,13 +205,15 @@ const Navbar = ({ onMenuToggle }) => {
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
+    const isDashboard = location.pathname === '/dashboard' || location.pathname === '/';
+
     return (
         <header
             className="flex items-center justify-between px-4 py-2 gap-4 bg-white border-b border-slate-100 sticky top-0 z-30"
             role="banner"
             style={{ minHeight: '64px' }}
         >
-            {/* Left: hamburger and greeting */}
+            {/* Left: hamburger and greeting / page header */}
             <div className="flex items-center gap-3 min-w-0">
                 <button
                     onClick={onMenuToggle}
@@ -92,10 +222,22 @@ const Navbar = ({ onMenuToggle }) => {
                 >
                     <HiMenuAlt3 className="w-5 h-5" />
                 </button>
-                <div className="hidden lg:block min-w-0 ml-1">
-                    <h1 className="text-sm font-extrabold text-[#1D1D42] leading-tight">Good Morning, Rahul! 👋</h1>
-                    <p className="text-[10px] text-slate-600 font-semibold mt-0.5 leading-none">Every XP you earn today brings you closer to your dreams.</p>
-                </div>
+                {isDashboard ? (
+                    <div className="hidden lg:block min-w-0 ml-1">
+                        <h1 className="text-sm font-extrabold text-[#1D1D42] leading-tight">Good Morning, Rahul! 👋</h1>
+                        <p className="text-[10px] text-slate-600 font-semibold mt-0.5 leading-none">Every XP you earn today brings you closer to your dreams.</p>
+                    </div>
+                ) : (
+                    <div className="hidden lg:flex items-center gap-2.5 min-w-0 ml-1">
+                        <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-violet-50/50 border border-violet-100/50 flex-shrink-0">
+                            {currentHeader.icon}
+                        </span>
+                        <div className="leading-tight">
+                            <h1 className="text-sm font-black text-[#1D1D42] leading-tight">{currentHeader.title}</h1>
+                            <p className="text-[9px] text-gray-400 font-bold leading-none mt-1 select-none">Smart Education Platform</p>
+                        </div>
+                    </div>
+                )}
             </div>
 
             {/* Center: search */}
@@ -112,9 +254,9 @@ const Navbar = ({ onMenuToggle }) => {
 
             {/* Right: stats + notifications + user */}
             <div className="flex items-center gap-3 flex-shrink-0">
-                <StatChip icon={StreakIcon} value="18" label="Day Streak" />
-                <StatChip icon={CoinIcon} value="7,840" label="Coins" />
-                <StatChip icon={GemIcon} value="1,250" label="Gems" />
+                <StatChip icon={StreakIcon} value="18" label="Day Streak" to="/streaks" />
+                <StatChip icon={CoinIcon} value="7,840" label="Coins" to="/coins-wallet" />
+                <StatChip icon={GemIcon} value="1,250" label="Gems" to="/rewards" />
 
                 <button
                     aria-label="Notifications (8 unread)"
@@ -161,20 +303,24 @@ const Navbar = ({ onMenuToggle }) => {
                             </h4>
 
                             {/* Badge Container */}
-                            <div
-                                className="w-[160px] h-[160px] flex items-center justify-center relative select-none"
+                            <Link
+                                to="/xp-level"
+                                onClick={() => setIsDropdownOpen(false)}
+                                className="w-[160px] h-[160px] flex items-center justify-center relative select-none hover:scale-105 transition-transform"
                             >
                                 <LevelBadgeSVG className="max-w-[136px] max-h-[136px]" />
-                            </div>
+                            </Link>
 
                             {/* Stats */}
                             <div className="flex flex-col items-center gap-1">
                                 <p className="text-xs font-bold text-white leading-tight select-none">Among 5,842 Learners</p>
-                                <p className="text-[10px] font-semibold text-slate-400/80 leading-tight select-none">Among 5,842 Learners</p>
+                                <p className="text-[10px] font-semibold text-slate-400/80 leading-tight select-none">Level 24</p>
                             </div>
 
                             {/* Level Benefits Button */}
-                            <button
+                            <Link
+                                to="/xp-level"
+                                onClick={() => setIsDropdownOpen(false)}
                                 className="flex items-center justify-center gap-1 bg-[#3B16AE] hover:bg-[#461cd1] active:scale-[0.97] text-white text-[10.5px] font-extrabold rounded-lg transition-all cursor-pointer select-none"
                                 style={{
                                     width: '179px',
@@ -185,11 +331,12 @@ const Navbar = ({ onMenuToggle }) => {
                                     paddingLeft: '28px',
                                     boxSizing: 'border-box',
                                     border: 'none',
+                                    textAlign: 'center'
                                 }}
                             >
                                 <FaGift className="w-3.5 h-3.5 flex-shrink-0" />
                                 <span className="leading-none mt-0.5">Level Benefits</span>
-                            </button>
+                            </Link>
                         </div>
                     )}
                 </div>

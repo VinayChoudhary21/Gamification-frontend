@@ -1,13 +1,22 @@
 import Card from '../../../components/ui/Card/Card';
 import { XP_BREAKDOWN } from '../services/xpLevelData';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
+import { FaBookOpen, FaBullseye, FaFileAlt, FaEdit, FaEllipsisH } from 'react-icons/fa';
 
 const COLORS_MAP = {
-    'Learning Activities': '#6A37F9',
-    'Practice & Challenges': '#007AFB',
-    'Assessments & Tests': '#05AD72',
-    'Assignments': '#FE9404',
-    'Others': '#AAAFE3',
+    'Learning Activities': '#6C3EF4', // Purple
+    'Practice & Challenges': '#38BDF8', // Sky Blue
+    'Assessments & Tests': '#10B981', // Teal
+    'Assignments': '#F59E0B', // Orange
+    'Others': '#94A3B8', // Grey
+};
+
+const ICONS_MAP = {
+    'Learning Activities': FaBookOpen,
+    'Practice & Challenges': FaBullseye,
+    'Assessments & Tests': FaFileAlt,
+    'Assignments': FaEdit,
+    'Others': FaEllipsisH,
 };
 
 const DONUT_COLORS = XP_BREAKDOWN.map((b) => COLORS_MAP[b.name] || b.barColor);
@@ -28,12 +37,23 @@ const CustomTooltip = ({ active, payload }) => {
     return null;
 };
 
+const IconBadge = ({ icon: Icon, color }) => (
+    <div 
+        className="w-6 h-6 rounded-md flex items-center justify-center text-white flex-shrink-0"
+        style={{ backgroundColor: color }}
+    >
+        <Icon className="w-3 h-3" />
+    </div>
+);
+
 const BreakdownRow = ({ item }) => {
     const color = COLORS_MAP[item.name] || item.barColor;
+    const Icon = ICONS_MAP[item.name] || FaEllipsisH;
+    
     return (
         <div className="flex items-center gap-3">
-            <span className="text-sm flex-shrink-0" aria-hidden="true">{item.icon}</span>
-            <span className="text-[11px] text-slate-500 font-bold w-32 truncate flex-shrink-0">{item.name}</span>
+            <IconBadge icon={Icon} color={color} />
+            <span className="text-[11px] text-slate-700 font-bold w-32 truncate flex-shrink-0">{item.name}</span>
             {/* Bar */}
             <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
                 <div
@@ -42,7 +62,7 @@ const BreakdownRow = ({ item }) => {
                 />
             </div>
             <span className="text-[11px] font-black text-slate-700 w-8 text-right flex-shrink-0">{item.percent}%</span>
-            <span className="text-[10px] text-slate-400 font-bold w-14 text-right flex-shrink-0">({item.xp.split(' ')[0]})</span>
+            <span className="text-[10px] text-slate-400 font-bold w-16 text-right flex-shrink-0">({item.xp.split(' ')[0]})</span>
         </div>
     );
 };
@@ -50,7 +70,7 @@ const BreakdownRow = ({ item }) => {
 const XPBreakdown = () => {
     return (
         <Card className="border border-slate-200/80 bg-white p-4 rounded-xl shadow-sm flex flex-col h-full justify-between">
-            <h2 className="text-xs font-black text-slate-800 uppercase tracking-wider mb-4">XP Breakdown</h2>
+            <h2 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-4">XP Breakdown</h2>
 
             <div className="flex flex-col lg:flex-row items-center gap-6">
                 {/* Left: Bars */}
